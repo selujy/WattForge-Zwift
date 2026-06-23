@@ -1,0 +1,14 @@
+<workout_file>
+  <author/>
+  <name/>
+  <description/>
+  <sportType>bike</sportType>
+  <durationType>time</durationType>
+  <tags/>
+  <workout>
+    <SteadyState Duration="300" Power="0.605" pace="0"/>
+    <SteadyState Duration="300" Power="0.763" pace="0"/>
+    <SteadyState Duration="300" Power="0.605" pace="0"/>
+    <SteadyState Duration="300" Power="0.763" pace="0"/>
+  </workout>
+</workout_file>
