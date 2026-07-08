@@ -6,8 +6,27 @@ import com.wattforge.watt_forge_backend.model.Workout;
 import com.wattforge.watt_forge_backend.model.Interval;
 
 @Service
-public class ZwoExportService {
-    public String generateZwo(Workout workout){
+public class ZwoExportService implements WorkoutExporter {
+
+    private String getZwiftTag(Interval interval){
+        switch (interval.getLabel()){
+            case "Warmup":
+                return "Warmup";
+            case "Effort":
+                return "IntervalsT";
+            case "Rest":
+                return "SteadyState";
+            case "Recovery":
+                return "Cooldown";
+            case "Endurance":
+                return "IntervalsT";
+                default:
+                    return null;
+        }
+    }
+
+    @Override
+    public String export(Workout workout){
         StringBuilder xml = new StringBuilder();
 
         xml.append("<workout_file>\n");
@@ -27,7 +46,9 @@ public class ZwoExportService {
         xml.append("<workout>\n");
 
         for(Interval interval : workout.getIntervals()){
-            xml.append("<SteadyState ");
+            String tag = getZwiftTag(interval);
+            xml.append("<").append(tag);
+            //xml.append("<SteadyState ");
             xml.append("Duration=\"")
                     .append(interval.getDuration())
                     .append("\" ");
